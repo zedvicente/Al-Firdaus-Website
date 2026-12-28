@@ -1,1 +1,19 @@
-.section-green h2{color:white}.section-green p:last-child{color:#d6e0d9}.contact-form h2{font-size:2.3rem}.contact-form .form-hint{margin-bottom:22px}.contact-form label{margin-bottom:15px}
+.section-green h2 {
+    color: white
+}
+
+.section-green p:last-child {
+    color: #d6e0d9
+}
+
+.contact-form h2 {
+    font-size: 2.3rem
+}
+
+.contact-form .form-hint {
+    margin-bottom: 22px
+}
+
+.contact-form label {
+    margin-bottom: 15px
+}
