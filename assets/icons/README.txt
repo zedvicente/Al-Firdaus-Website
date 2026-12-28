@@ -1,0 +1,1 @@
+Place approved organization icon assets here.

@@ -1,0 +1,1 @@
+Only add reviewed and redacted documents approved for public release. Never upload private IDs, confidential tax identifiers, bank credentials, or unredacted signatures.
