@@ -10,8 +10,8 @@
     min-height: 82px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 24px
+    justify-content: flex-start;
+    gap: 12px
 }
 
 .brand {
@@ -78,10 +78,13 @@
 }
 
 .menu-toggle {
-    display: none;
+    display: block;
     background: transparent;
     border: 0;
-    padding: 8px
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    flex: 0 0 auto
 }
 
 .menu-toggle span {
@@ -90,4 +93,8 @@
     height: 2px;
     background: var(--green);
     margin: 5px
+}
+
+.main-nav {
+    margin-left: auto
 }

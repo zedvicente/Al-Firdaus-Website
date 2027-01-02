@@ -441,3 +441,226 @@
     outline: 3px solid #d9ad60;
     outline-offset: 3px
 }
+
+:root {
+    --sidebar-rail-width: 72px
+}
+
+html.sidebar-preload body {
+    visibility: hidden
+}
+
+.sidebar-heading {
+    display: none
+}
+
+.site-header.sidebar-active {
+    height: 0;
+    min-height: 0;
+    background: transparent;
+    border: 0;
+    z-index: 1002
+}
+
+.site-header.sidebar-active .header-inner {
+    height: 0;
+    min-height: 0;
+    overflow: visible
+}
+
+.site-header.sidebar-active .header-inner > .brand,
+.site-header.sidebar-active .header-inner > .menu-toggle {
+    display: none
+}
+
+.main-nav.open {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1003;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: var(--sidebar-rail-width);
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 14px 4px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    background: #fff;
+    border-right: 1px solid #e8e9e7;
+    box-shadow: 4px 0 18px rgba(20, 32, 25, .08);
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform .24s ease, visibility .24s ease
+}
+
+.main-nav.open .sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--sidebar-rail-width) - 8px);
+    min-height: 68px;
+    margin-bottom: 4px
+}
+
+.main-nav.open .sidebar-heading .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--sidebar-rail-width) - 8px);
+    height: 64px;
+    margin: 0;
+    color: var(--green)
+}
+
+.main-nav.open .sidebar-heading .sidebar-brand {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer
+}
+
+.main-nav.open .sidebar-heading .sidebar-brand:focus-visible {
+    outline: 2px solid #d9a441;
+    outline-offset: 2px
+}
+
+.main-nav.open .sidebar-heading .brand-mark {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px
+}
+
+.main-nav.open .sidebar-heading .brand span,
+.main-nav.open > a .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0
+}
+
+.main-nav.open > a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #4a514d;
+    font-size: 0;
+    transition: color .18s ease, background .18s ease, box-shadow .18s ease
+}
+
+.main-nav.open > a .nav-icon {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.main-nav:not(.open) > a .nav-icon {
+    display: none
+}
+
+.main-nav.open > a:hover,
+.main-nav.open > a:focus-visible,
+.main-nav.open > a.active:not(.nav-donate) {
+    background: #f1f2f0;
+    color: #102e25
+}
+
+.main-nav.open > a.active:not(.nav-donate) {
+    box-shadow: inset 3px 0 #d9a441
+}
+
+.main-nav.open .nav-donate,
+.main-nav.open .nav-donate.active {
+    margin: auto 0 0;
+    border: 0;
+    border-radius: 12px;
+    background: #d9a441;
+    color: #0d3025;
+    box-shadow: none
+}
+
+.main-nav.open .nav-donate:hover {
+    background: #e8bd67;
+    color: #0d3025
+}
+
+.menu-toggle:focus-visible {
+    outline: 3px solid #d9a441;
+    outline-offset: 3px
+}
+
+body.sidebar-open > .site-header,
+body.sidebar-open > main,
+body.sidebar-open > .site-footer {
+    width: calc(100% - var(--sidebar-rail-width));
+    margin-left: var(--sidebar-rail-width);
+    max-width: calc(100vw - var(--sidebar-rail-width))
+}
+
+body.sidebar-open {
+    overflow-x: hidden
+}
+
+@media(max-width:960px) {
+    .main-nav {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1003;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: var(--sidebar-rail-width);
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        padding: 14px 4px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: #fff;
+        border-right: 1px solid #e8e9e7;
+        box-shadow: 4px 0 18px rgba(20, 32, 25, .08);
+        transform: translateX(-105%);
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform .24s ease, visibility .24s ease
+    }
+
+    .main-nav.open {
+        transform: translateX(0)
+    }
+}
+
+@media(max-width:560px) {
+    :root {
+        --sidebar-rail-width: 64px
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .main-nav {
+        transition: none
+    }
+}

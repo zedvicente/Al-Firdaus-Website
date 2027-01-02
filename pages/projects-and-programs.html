@@ -4,6 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    if (sessionStorage.getItem('alFirdaus.sidebarOpen') === 'true') {
+      document.documentElement.classList.add('sidebar-preload');
+    }
+  </script>
   <title>Projects | Al Firdaus Muslim Community</title>
   <meta name="description"
     content="Masjid development, educational support, Islamic programs and Ramadan community initiatives.">
@@ -20,19 +25,21 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner"><a class="brand" href="../home.html" aria-label="Al Firdaus home"><img
           src="../assets/logos/al-firdaus-main-logo.webp" alt="Al Firdaus Muslim Community emblem"
           class="brand-mark"><span><strong>AL FIRDAUS</strong><small>MUSLIM COMMUNITY CORP.</small></span></a><button
-        class="menu-toggle" aria-label="Open navigation"
-        aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" aria-label="Main navigation"><a href="../home.html" class="">Home</a><a href="about-us.html"
+        class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="main-navigation"
+        aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span
+          aria-hidden="true"></span></button>
+      <nav id="main-navigation" class="main-nav" aria-label="Main navigation"><a href="../home.html" class="">Home</a><a href="about-us.html"
           class="">About</a><a href="projects-and-programs.html" class="active" aria-current="page">Projects</a><a
           href="contact-us.html" class="">Contact</a><a href="donation-details.html" class="nav-donate ">Donate</a>
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main-content">
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow light">OUR WORK & INITIATIVES</p>
@@ -113,8 +120,7 @@
         <p>Community members can participate through verified donations, volunteering, educational partnerships, in-kind
           contributions and attendance at announced programs.</p>
         <div class="button-row"><a class="btn btn-dark" href="donation-details.html">View donation details</a><a
-            class="btn btn-outline-dark" href="https://www.facebook.com/profile.php?id=100072099003633" target="_blank"
-            rel="noopener">Follow official updates ↗</a></div>
+            class="btn btn-outline-dark" href="contact-us.html">View contact information</a></div>
       </div>
     </section>
   </main>
@@ -151,8 +157,8 @@
     </div>
     <div class="container footer-bottom">
       <span>© 2026 Al Firdaus Muslim Community</span>
-      <span><a href="privacy-policy.html">Privacy</a> · <a href="terms-of-use.html">Terms</a> · Faith · Service ·
-        Community</span>
+      <span class="footer-policy-links"><a href="privacy-policy.html">Privacy Policy</a><a
+          href="terms-of-use.html">Terms of Use</a></span>
     </div>
   </footer>
 </body>

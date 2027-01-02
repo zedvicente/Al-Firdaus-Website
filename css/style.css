@@ -1,19 +1,43 @@
 html {
-  scroll-behavior: smooth
+  min-height: 100%;
+  background: var(--cream);
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+  overflow-x: hidden
 }
 
 body {
   margin: 0;
+  min-height: 100%;
   background: var(--cream);
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.65;
-  font-size: 16px
+  font-size: 16px;
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch
 }
 
 a {
   color: inherit;
   text-decoration: none
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 14px;
+  background: var(--white);
+  color: var(--green-deep);
+  border: 2px solid var(--gold);
+  transform: translateY(-150%);
+  transition: transform .2s
+}
+
+.skip-link:focus {
+  transform: translateY(0)
 }
 
 img {
@@ -116,6 +140,8 @@ h3 {
 .hero {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  contain: paint;
   background: var(--green-deep);
   color: white;
   padding: 88px 0 96px
@@ -124,6 +150,8 @@ h3 {
 .hero-pattern {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+  transform: translateZ(0);
   opacity: .12;
   background-image: radial-gradient(circle at 1px 1px, #e6c58b 1px, transparent 0);
   background-size: 34px 34px;
@@ -418,7 +446,9 @@ textarea:focus-visible {
   color: white;
   padding: 82px 0 78px;
   position: relative;
-  overflow: hidden
+  overflow: hidden;
+  isolation: isolate;
+  contain: paint
 }
 
 .page-hero:after {
@@ -428,7 +458,8 @@ textarea:focus-visible {
   top: -100px;
   font-size: 25rem;
   color: rgba(217, 173, 96, .07);
-  line-height: 1
+  line-height: 1;
+  display: none
 }
 
 .page-hero .container {

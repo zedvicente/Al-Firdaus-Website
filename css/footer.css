@@ -59,6 +59,35 @@
   font-size: .72rem
 }
 
+.footer-policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px
+}
+
+.footer-policy-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 4px;
+  color: #e6eee8;
+  line-height: 1.2
+}
+
+.footer-policy-links a:hover,
+.footer-policy-links a[aria-current="page"] {
+  border-color: var(--gold);
+  color: #fff
+}
+
+.footer-policy-links a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px
+}
+
 /* Refined organization footer */
 .footer-refined {
   grid-template-columns: minmax(300px, 1.55fr) minmax(110px, .65fr) minmax(250px, 1.15fr) minmax(180px, .85fr);
@@ -120,6 +149,10 @@
   .footer-refined {
     grid-template-columns: 1.2fr 1fr;
     gap: 30px
+  }
+
+  .footer-policy-links {
+    justify-content: flex-start
   }
 
   .footer-connect {

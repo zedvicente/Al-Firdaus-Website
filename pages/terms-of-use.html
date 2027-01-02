@@ -4,6 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    if (sessionStorage.getItem('alFirdaus.sidebarOpen') === 'true') {
+      document.documentElement.classList.add('sidebar-preload');
+    }
+  </script>
   <title>Terms & Conditions | Al Firdaus</title>
   <meta name="description" content="Website terms and conditions.">
   <link rel="icon" href="../assets/logos/al-firdaus-main-logo.webp" type="image/webp">
@@ -19,18 +24,20 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner"><a class="brand" href="../home.html" aria-label="Al Firdaus home"><img
           src="../assets/logos/al-firdaus-main-logo.webp" alt="Al Firdaus Muslim Community emblem"
           class="brand-mark"><span><strong>AL FIRDAUS</strong><small>MUSLIM COMMUNITY CORP.</small></span></a><button
-        class="menu-toggle" aria-label="Open navigation"
-        aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" aria-label="Main navigation"><a href="../home.html" class="">Home</a><a href="about-us.html"
+        class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="main-navigation"
+        aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span
+          aria-hidden="true"></span></button>
+      <nav id="main-navigation" class="main-nav" aria-label="Main navigation"><a href="../home.html" class="">Home</a><a href="about-us.html"
           class="">About</a><a href="projects-and-programs.html" class="">Projects</a><a href="contact-us.html"
           class="">Contact</a><a href="donation-details.html" class="nav-donate ">Donate</a></nav>
     </div>
   </header>
-  <main>
+  <main id="main-content">
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow light">WEBSITE INFORMATION</p>
@@ -40,6 +47,7 @@
     </section>
     <section class="section">
       <div class="container narrow">
+        <p class="eyebrow">LAST UPDATED: JANUARY 2, 2027</p>
         <h2>Website information</h2>
         <p>This website provides general information about Al Firdaus Muslim Community, its initiatives and
           donation instructions. Details may be updated as the organization confirms new information.</p>
@@ -47,11 +55,26 @@
         <p>Donation transfers are initiated by the donor through their own bank or e-wallet. Copy buttons only copy
           account information and do not process payments. Always verify the displayed recipient name before sending
           funds.</p>
+        <h3>Donation and mistaken transfers</h3>
+        <p>Donations sent directly to GCash or RCBC are not processed by this website. For a mistaken, duplicate or
+          unauthorized transfer, contact the organization through its official Facebook page and also contact the
+          relevant financial provider. This website does not provide a refund or payment reversal process.</p>
         <h3>Project updates</h3>
         <p>Published project descriptions are based on materials made available to the website publisher. Plans and
           announcements should not be interpreted as proof of completion unless supported by appropriate records.</p>
+        <h3>Third-party services</h3>
+        <p>Facebook, GCash and RCBC operate their own platforms and policies. The organization is not responsible for
+          technical failures, security issues or changes made by those external providers.</p>
+        <h3>Acceptable use and intellectual property</h3>
+        <p>Use this site lawfully and do not attempt to disrupt it, misrepresent the organization or misuse its name,
+          logos or published materials. Organization names and logos remain the property of their respective owners.</p>
+        <h3>Disclaimer</h3>
+        <p>Information is provided in good faith for general purposes and may change. To the extent permitted by law,
+          the organization does not warrant uninterrupted access or accept liability for decisions made solely from
+          website content. Verify important donation or event details through an official channel.</p>
         <h3>Contact</h3>
-        <p>For current information, contact the organization through its official Facebook page.</p>
+        <p>For current information or questions about these terms, use the
+          <a href="contact-us.html">organization's Contact page</a>.</p>
       </div>
     </section>
   </main>
@@ -88,8 +111,8 @@
     </div>
     <div class="container footer-bottom">
       <span>© 2026 Al Firdaus Muslim Community</span>
-      <span><a href="privacy-policy.html">Privacy</a> · <a href="terms-of-use.html">Terms</a> · Faith · Service ·
-        Community</span>
+      <span class="footer-policy-links"><a href="privacy-policy.html">Privacy Policy</a><a
+          href="terms-of-use.html" aria-current="page">Terms of Use</a></span>
     </div>
   </footer>
 </body>
